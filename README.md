@@ -1,6 +1,57 @@
 # Mars Terrain QCNN vs. Classical Deep Learning
 
-Benchmarking Hybrid Quantum-Classical Convolutional Neural Networks against rigorous classical controls for physical terrain property prediction from Mars HiRISE orbital imagery.
+Can a camera image of Mars taken from orbit tell how steep and rough the ground is? This project trains a normal
+image network (ResNet-18) and a hybrid with a small simulated quantum circuit on NASA HiRISE images, and tests both
+on places they have never seen. A second experiment sorts images of the Moon into three classes.
+
+**Short answer: not yet, for either model.** On a new site, neither one reliably beats a guess that never looks at the image.
+
+## Results
+
+### Mars: five sites, each tested by models that never saw it
+
+Average error (RMSE, lower is better) over five sites and three training runs per site:
+
+| | CNN | CNN + quantum head | Constant guess |
+|---|---|---|---|
+| Slope (degrees) | 10.25 | 8.19 | **7.91** |
+| Roughness (metres) | 1.57 | **1.36** | 1.42 |
+| Hazard fraction | 0.453 | 0.377 | **0.367** |
+
+The constant guess is the average of the three sites each model trained on.
+
+- **The models do not transfer to a new site.** On slope and on hazard, the constant guess is better than each model
+  at four of the five sites. No model's gap to the constant guess is clear: every 95% interval includes zero.
+- **The hybrid has lower errors than the CNN, but this is not evidence for quantum computing.** The intervals for that
+  gap include zero too. The two are also trained differently: the CNN trains 11.2 million numbers, while the hybrid
+  trains about 4,000 on top of a frozen network. A smaller model that stays near the average is expected to lose less
+  on a strange site. The circuits are simulated on an ordinary computer.
+- **The test that would settle it has not been run on this evaluation:** the same frozen network with an ordinary
+  head of the same size. The code for those controls is here (`--variant all`).
+
+"Safe" anywhere in this repository means mean slope under 8 degrees and hazard fraction under 0.05. It is a stand-in
+computed from terrain data, not a landing-safety assessment.
+
+### Moon: three classes, ten training runs
+
+779 test images, 68% of them in the class `none`, so balanced accuracy (guessing scores 0.333) says more than accuracy:
+
+| | Balanced accuracy | Macro F1 | Accuracy |
+|---|---|---|---|
+| CNN | 0.558 ± 0.063 | 0.454 ± 0.051 | 0.518 |
+| CNN + quantum head | 0.591 ± 0.066 | 0.476 ± 0.055 | 0.506 |
+| CNN + ordinary small head | **0.604 ± 0.064** | **0.489 ± 0.059** | 0.536 |
+| Always answer `none` | 0.333 | 0.271 | **0.684** |
+
+Here the matching ordinary head was run, and it does at least as well as the quantum one. All three learn something,
+and the differences between them are smaller than the spread between runs.
+
+### Where the numbers come from
+
+- Mars: `runs/pipeline_repair_audit/retraining_seedset/metrics/`. The constant guess: `python -m src.constant_baseline`.
+- Moon: [`summary.json`](https://github.com/MadSank/Quantam-Marsly/blob/website-redesign/website/public/data/moon/summary.json) on the `website-redesign` branch, which also holds the
+  experiment's code and the website.
+- [FINAL_READINESS_AUDIT.md](https://github.com/MadSank/Quantam-Marsly/blob/website-redesign/FINAL_READINESS_AUDIT.md) lists what the results do and do not support.
 
 ---
 
