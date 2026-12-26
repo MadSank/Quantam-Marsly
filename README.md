@@ -6,6 +6,8 @@ on places they have never seen. A second experiment sorts images of the Moon int
 
 **Short answer: not yet, for either model.** On a new site, neither one reliably beats a guess that never looks at the image.
 
+**[Explore it in the browser](https://madsank.github.io/Quantam-Marsly/)**
+
 ## Results
 
 ### Mars: five sites, each tested by models that never saw it
@@ -49,9 +51,9 @@ and the differences between them are smaller than the spread between runs.
 ### Where the numbers come from
 
 - Mars: `runs/pipeline_repair_audit/retraining_seedset/metrics/`. The constant guess: `python -m src.constant_baseline`.
-- Moon: [`summary.json`](https://github.com/MadSank/Quantam-Marsly/blob/website-redesign/website/public/data/moon/summary.json) on the `website-redesign` branch, which also holds the
-  experiment's code and the website.
-- [FINAL_READINESS_AUDIT.md](https://github.com/MadSank/Quantam-Marsly/blob/website-redesign/FINAL_READINESS_AUDIT.md) lists what the results do and do not support.
+- Moon: [`summary.json`](website/public/data/moon/summary.json). The experiment's code is in
+  [`experiments/moon`](experiments/moon) and the website is in [`website`](website).
+- [FINAL_READINESS_AUDIT.md](FINAL_READINESS_AUDIT.md) lists what the results do and do not support.
 
 ---
 

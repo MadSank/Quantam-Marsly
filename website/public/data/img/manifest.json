@@ -1,0 +1,317 @@
+{
+ "mars": {
+  "site_01": {
+   "source": "data/raw/site_01/ESP_062806_2150_RED_C_01_ORTHO.JP2",
+   "band": 1,
+   "display_stretch": {
+    "percentiles": [
+     2.0,
+     98.0
+    ],
+    "note": "display stretch only"
+   },
+   "preview": {
+    "src": "img/mars/site_01_preview.webp",
+    "width": 6109,
+    "height": 7735,
+    "scale_from_native": {
+     "x": 1.0,
+     "y": 1.0
+    },
+    "phone": {
+     "src": "img/mars/site_01_preview_half.webp",
+     "width": 3054,
+     "height": 3868
+    }
+   },
+   "thumb": {
+    "src": "img/mars/site_01_thumb.webp",
+    "width": 253,
+    "height": 320
+   }
+  },
+  "site_02": {
+   "source": "data/raw/kaiser_crater/ESP_039245_1325_RED_D_01_ORTHO.JP2",
+   "band": 1,
+   "display_stretch": {
+    "percentiles": [
+     2.0,
+     98.0
+    ],
+    "note": "display stretch only"
+   },
+   "preview": {
+    "src": "img/mars/site_02_preview.webp",
+    "width": 2682,
+    "height": 3835,
+    "scale_from_native": {
+     "x": 1.0,
+     "y": 1.0
+    }
+   },
+   "thumb": {
+    "src": "img/mars/site_02_thumb.webp",
+    "width": 224,
+    "height": 320
+   }
+  },
+  "site_03": {
+   "source": "data/raw/layered_yardangs/ESP_023051_1865_RED_C_01_ORTHO.JP2",
+   "band": 1,
+   "display_stretch": {
+    "percentiles": [
+     2.0,
+     98.0
+    ],
+    "note": "display stretch only"
+   },
+   "preview": {
+    "src": "img/mars/site_03_preview.webp",
+    "width": 2928,
+    "height": 4000,
+    "scale_from_native": {
+     "x": 0.4689301729660474,
+     "y": 0.46893317702227433
+    },
+    "phone": {
+     "src": "img/mars/site_03_preview_half.webp",
+     "width": 1464,
+     "height": 2000
+    }
+   },
+   "thumb": {
+    "src": "img/mars/site_03_thumb.webp",
+    "width": 234,
+    "height": 320
+   }
+  },
+  "site_04": {
+   "source": "data/raw/Coprates_Chasma/ESP_026417_1660_IRB_C_01_ORTHO.JP2",
+   "band": 2,
+   "display_stretch": {
+    "percentiles": [
+     2.0,
+     98.0
+    ],
+    "note": "display stretch only"
+   },
+   "preview": {
+    "src": "img/mars/site_04_preview.webp",
+    "width": 1705,
+    "height": 4000,
+    "scale_from_native": {
+     "x": 0.2601067887109077,
+     "y": 0.26012876373805033
+    }
+   },
+   "thumb": {
+    "src": "img/mars/site_04_thumb.webp",
+    "width": 136,
+    "height": 320
+   }
+  },
+  "site_05": {
+   "source": "data/raw/Huo_Hsing_Vallis/PSP_003495_2065_RED_C_01_ORTHO.JP2",
+   "band": 1,
+   "display_stretch": {
+    "percentiles": [
+     2.0,
+     98.0
+    ],
+    "note": "display stretch only"
+   },
+   "preview": {
+    "src": "img/mars/site_05_preview.webp",
+    "width": 2355,
+    "height": 8000,
+    "scale_from_native": {
+     "x": 0.2896322715533145,
+     "y": 0.289582277564613
+    },
+    "phone": {
+     "src": "img/mars/site_05_preview_half.webp",
+     "width": 1178,
+     "height": 4000
+    }
+   },
+   "thumb": {
+    "src": "img/mars/site_05_thumb.webp",
+    "width": 94,
+    "height": 320
+   }
+  }
+ },
+ "moon": {
+  "ejecta": {
+   "sprite": {
+    "src": "img/moon/ejecta_sprite.webp",
+    "cell": 128,
+    "cols": 10,
+    "rows": 9,
+    "count": 89,
+    "width": 1280,
+    "height": 1152
+   },
+   "thumb": {
+    "src": "img/moon/ejecta_thumb.webp",
+    "width": 324,
+    "height": 324
+   }
+  },
+  "oldcrater": {
+   "sprite": {
+    "src": "img/moon/oldcrater_sprite.webp",
+    "cell": 128,
+    "cols": 13,
+    "rows": 13,
+    "count": 157,
+    "width": 1664,
+    "height": 1664
+   },
+   "thumb": {
+    "src": "img/moon/oldcrater_thumb.webp",
+    "width": 324,
+    "height": 324
+   }
+  },
+  "none": {
+   "sprite": {
+    "src": "img/moon/none_sprite.webp",
+    "cell": 128,
+    "cols": 24,
+    "rows": 23,
+    "count": 533,
+    "width": 3072,
+    "height": 2944
+   },
+   "thumb": {
+    "src": "img/moon/none_thumb.webp",
+    "width": 324,
+    "height": 324
+   }
+  }
+ },
+ "landing": {
+  "mars": {
+   "src": "img/landing/mars.webp",
+   "width": 1600,
+   "height": 800,
+   "site_id": "site_01",
+   "crop_from_preview": [
+    916,
+    2798,
+    5192,
+    4936
+   ]
+  },
+  "moon": {
+   "src": "img/landing/moon.webp",
+   "width": 1596,
+   "height": 798,
+   "sample_ids": [
+    "test/ejecta/M1122721870LC_pyr-1052.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0055.jpg",
+    "test/none/M1096559563RC_pyr-0176.jpg",
+    "test/ejecta/M1129666960RC_pyr-0130.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0111.jpg",
+    "test/none/M1096559563RC_pyr-0240.jpg",
+    "test/ejecta/M1129666960RC_pyr-0828.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0127.jpg",
+    "test/none/M1096559563RC_pyr-0289.jpg",
+    "test/ejecta/M1129666960RC_pyr-0990.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0193.jpg",
+    "test/none/M1096559563RC_pyr-0367.jpg",
+    "test/ejecta/M1129666960RC_pyr-1028.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0198.jpg",
+    "test/none/M1096559563RC_pyr-0399.jpg",
+    "test/ejecta/M1129666960RC_pyr-1275.jpg",
+    "test/oldcrater/M1096559563RC_pyr-0408.jpg",
+    "test/none/M1096559563RC_pyr-0444.jpg"
+   ]
+  }
+ },
+ "globe": {
+  "mars": {
+   "source": "data/raw/textures/mars/mars_viking_mdim21_clrmosaic_1km.jpg",
+   "source_size": [
+    21339,
+    10670
+   ],
+   "url": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+   "credit": "Mars Viking MDIM 2.1 colorized global mosaic, NASA Ames / USGS Astrogeology Science Center (public domain)",
+   "front_longitude": -70.0,
+   "light": [
+    0.92,
+    0.22,
+    0.32
+   ],
+   "ambient": 0.035,
+   "diffuse": 1.15,
+   "textures": {
+    "2k": {
+     "src": "img/globe/mars_2k.webp",
+     "width": 2048,
+     "height": 1024
+    },
+    "1k": {
+     "src": "img/globe/mars_1k.webp",
+     "width": 1024,
+     "height": 512
+    }
+   },
+   "still": {
+    "src": "img/globe/mars_still.webp",
+    "width": 1024,
+    "height": 1024
+   },
+   "view_still": {
+    "src": "img/globe/mars_view_still.webp",
+    "width": 768,
+    "height": 768,
+    "lat": 10.0,
+    "lon_e": 20.0
+   }
+  },
+  "moon": {
+   "source": "data/raw/textures/moon/lroc_color_poles_4k.tif",
+   "source_size": [
+    4096,
+    2048
+   ],
+   "url": "https://svs.gsfc.nasa.gov/4720",
+   "credit": "CGI Moon Kit, LRO LROC WAC colour mosaic, NASA's Scientific Visualization Studio (public domain)",
+   "front_longitude": 0.0,
+   "light": [
+    -0.92,
+    0.22,
+    0.32
+   ],
+   "ambient": 0.035,
+   "diffuse": 1.15,
+   "textures": {
+    "2k": {
+     "src": "img/globe/moon_2k.webp",
+     "width": 2048,
+     "height": 1024
+    },
+    "1k": {
+     "src": "img/globe/moon_1k.webp",
+     "width": 1024,
+     "height": 512
+    }
+   },
+   "still": {
+    "src": "img/globe/moon_still.webp",
+    "width": 1024,
+    "height": 1024
+   },
+   "view_still": {
+    "src": "img/globe/moon_view_still.webp",
+    "width": 768,
+    "height": 768,
+    "lat": 0.0,
+    "lon_e": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,182 @@
+@import './tokens.css';
+
+/* Until Geologica arrives (Google Fonts, display=swap), text is set in Arial scaled to
+   Geologica's width and line metrics, so the swap does not reflow the page (Lighthouse CLS).
+   Measured in Chromium from the loaded font: widths 107.38% of Arial; ascent 0.98 em,
+   descent 0.28 em, no line gap. */
+@font-face {
+  font-family: 'Geologica Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107.38%;
+  ascent-override: 91.27%;
+  descent-override: 26.08%;
+  line-gap-override: 0%;
+}
+
+/* The same for JetBrains Mono (readouts): Courier New has its advance width, so only the line
+   metrics are matched (ascent 1.02 em, descent 0.30 em). */
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono');
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* Base rules from the Hallmark scaffold (base.css), on the plan's token names. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-color: var(--text-muted) var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 300;
+  font-variation-settings: 'SHRP' 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.world-root {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: 'SHRP' 100;
+  font-synthesis: none;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 20ch;
+  font-size: var(--text-display);
+}
+
+h2 {
+  max-width: 30ch;
+  font-size: var(--text-section);
+}
+
+h3 {
+  max-width: 40ch;
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Two lengths of one label or hint; CSS picks one. Buttons carry the full label as aria-label, so
+   the name never depends on the screen. Phones get the short model labels; touch screens get
+   touch wording. */
+.label-short,
+.help-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .help-fine {
+    display: none;
+  }
+
+  .help-touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 30rem) {
+  .label-long,
+  .chip-more {
+    display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+}
