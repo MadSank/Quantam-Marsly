@@ -151,11 +151,14 @@ cat results/summary_table.md
 │   ├── raw/                             # Downloaded/linked GeoTIFFs & PDS products
 │   ├── processed/                       # Float16 shards and metadata.parquet
 │   └── cache/                           # Cached embeddings and quanvolution maps
+├── experiments/
+│   └── moon/                            # Moon image classification experiment
 ├── src/
 │   ├── __init__.py                      # Package root marker
 │   ├── utils.py                         # Config loader, CLI overrides, seeding, atomic saving
 │   ├── train.py                         # Resumable multi-model trainer
 │   ├── evaluate.py                      # Original-unit metrics, paired CIs, summary CSV, plots
+│   ├── constant_baseline.py             # The constant guess the Mars models are compared with
 │   ├── data/
 │   │   ├── download.py                  # Raster ingestion & GDAL verification
 │   │   ├── preprocess.py                # Co-registration, seam/nodata masking, Horn slope
@@ -176,6 +179,8 @@ cat results/summary_table.md
 │   ├── test_splits_and_leakage.py       # Grouped CV leakage & TargetScaler tests
 │   ├── test_quantum_and_models.py       # QCNN batching vs loop & param matching tests
 │   └── test_smoke_pipeline.py           # End-to-end 200-tile, 2-epoch benchmark
+├── website/                             # The site that shows the results in the browser
+├── FINAL_READINESS_AUDIT.md             # What the results do and do not support
 ├── pyproject.toml                       # Python package specification & dependencies
 └── README.md                            # Reproduction guide & documentation
 ```
